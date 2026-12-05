@@ -11,12 +11,12 @@
     margin-top: 0;
 }
 
-.bw-prose h1,
-.bw-prose h2,
-.bw-prose h3,
-.bw-prose h4,
-.bw-prose h5,
-.bw-prose h6 {
+.bw-prose h1:not([class^="bw-"]),
+.bw-prose h2:not([class^="bw-"]),
+.bw-prose h3:not([class^="bw-"]),
+.bw-prose h4:not([class^="bw-"]),
+.bw-prose h5:not([class^="bw-"]),
+.bw-prose h6:not([class^="bw-"]) {
     color: #111111;
     font-weight: 700;
     line-height: 1.35;
@@ -24,19 +24,19 @@
     margin: 2rem 0 0.85rem;
 }
 
-.bw-prose h1 {
+.bw-prose h1:not([class^="bw-"]) {
     font-size: 1.55rem;
 }
 
-.bw-prose h2 {
+.bw-prose h2:not([class^="bw-"]) {
     font-size: 1.32rem;
 }
 
-.bw-prose h3 {
+.bw-prose h3:not([class^="bw-"]) {
     font-size: 1.12rem;
 }
 
-.bw-prose h4 {
+.bw-prose h4:not([class^="bw-"]) {
     font-size: 1rem;
 }
 
@@ -44,7 +44,7 @@
     margin: 0 0 1.25rem;
 }
 
-.bw-prose a {
+.bw-prose a:not([class^="bw-"]) {
     color: #111111;
     text-decoration: none;
     background: #f2f2f2;
@@ -52,7 +52,7 @@
     transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.bw-prose a:hover {
+.bw-prose a:not([class^="bw-"]):hover {
     background-color: #e2e2e2;
     color: #000000;
     text-decoration: none;
@@ -64,18 +64,19 @@
     padding: 0;
 }
 
-.bw-prose ul,
-.bw-prose ol {
+.bw-prose ul:not([class^="bw-"]),
+.bw-prose ol:not([class^="bw-"]) {
     margin: 0 0 1.35rem;
     padding-left: 1.5rem;
 }
 
-.bw-prose li {
+.bw-prose ul:not([class^="bw-"]) li,
+.bw-prose ol:not([class^="bw-"]) li {
     margin-bottom: 0.4rem;
 }
 
-.bw-prose li > ul,
-.bw-prose li > ol {
+.bw-prose li > ul:not([class^="bw-"]),
+.bw-prose li > ol:not([class^="bw-"]) {
     margin-top: 0.35rem;
     margin-bottom: 0.35rem;
 }
