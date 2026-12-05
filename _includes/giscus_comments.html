@@ -1,4 +1,5 @@
-<div id="giscus-container"></div>
+<div id="giscus-container" style="min-height: 1px;"></div>
+{% capture giscus_term %}{% if page.title %}{{ page.title | upcase }} | {% endif %}{{ site.title | upcase }}{% endcapture %}
 <script>
 (function () {
     var container = document.getElementById('giscus-container');
@@ -22,7 +23,8 @@
         script.setAttribute('data-repo-id', 'R_kgDOGms1JQ');
         script.setAttribute('data-category', 'General');
         script.setAttribute('data-category-id', 'DIC_kwDOGms1Jc4CAfIx');
-        script.setAttribute('data-mapping', 'title');
+        script.setAttribute('data-mapping', 'specific');
+        script.setAttribute('data-term', {{ giscus_term | jsonify }});
         script.setAttribute('data-reactions-enabled', '1');
         script.setAttribute('data-emit-metadata', '0');
         script.setAttribute('data-theme', 'light');
