@@ -1,8 +1,0 @@
-<script src="{{ '/assets/js/site.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script>
-    if (window.NProgress) {
-        window.NProgress.start();
-        window.addEventListener('load', function () { window.NProgress.done(); });
-        window.addEventListener('beforeunload', function () { window.NProgress.start(); });
-    }
-</script>

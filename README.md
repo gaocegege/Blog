@@ -40,11 +40,11 @@ git status
 
 ## 前端资源
 
-页面使用已提交的压缩资源，本地预览不需要安装 Node.js。修改 `assets/css` 或核心 JavaScript 源文件后，再执行：
+页面使用已提交的压缩样式表，本地预览不需要安装 Node.js。修改 `assets/css` 源文件后，再执行：
 
 ```bash
 npm install
 npm run build:assets
 ```
 
-该命令会按页面原有的加载顺序重新生成 `site.min.css` 和 `site.min.js`；生成文件需要与源码一起提交。
+该命令会按页面原有的加载顺序重新生成 `site.min.css`；生成文件需要与源码一起提交。

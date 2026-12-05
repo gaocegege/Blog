@@ -560,16 +560,16 @@ body {
 }
 
 .summer-site-footer .social-icons {
-    margin-top: 0.75rem;
-}
-
-.summer-site-footer .social-icons .fa-circle {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 0.65rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
 }
 
 .summer-site-footer .social-icons a {
     color: #666666;
-    margin-right: 0.5rem;
     text-decoration: none;
 }
 
