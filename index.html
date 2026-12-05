@@ -11,47 +11,47 @@ tags: [高策, 上海交通大学, 软件工程]
     {% assign posts = site.posts %}
 {% endif %}
 
+{% assign current_year = "" %}
 {% for post in posts %}
-<article class="summer-index-post post row">
-    <div class="small-12 medium-3 large-2 columns datetime">
-        <span class="summer-post-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">
-                <span class="day">{{ post.date | date: "%d" }}</span>
-                <span class="month-year">{{ post.date | date: "%B %Y" }}</span>
-            </time>
-        </span>
-    </div>
-    <div class="small-12 medium-9 large-10 columns">
-        <header class="summer-post-header">
-            <h3 class="summer-post-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </h3>
-        </header>
-        {% if post.categories and post.categories != empty %}
-        <div class="summer-index-post-tags">
-            {% for category in post.categories %}
-            <a href="{{ '/categories/' | relative_url }}#{{ category | cgi_escape }}" title="Other posts from the {{ category | capitalize }} category">{{ category | capitalize }}</a>{% unless forloop.last %}&nbsp;{% endunless %}
-            {% endfor %}
-        </div>
+    {% assign post_year = post.date | date: "%Y" %}
+    {% if post_year != current_year %}
+        {% if current_year != "" %}
+    </ul>
+</section>
         {% endif %}
+        {% assign current_year = post_year %}
+<section class="bw-year-group">
+    <div class="bw-year-header">
+        <h2 class="bw-year-heading">// {{ post_year }}</h2>
     </div>
-</article>
+    <ul class="bw-post-list">
+    {% endif %}
+        <li class="bw-post-row">
+            <div class="bw-post-main">
+                <time class="bw-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+                <a class="bw-post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </div>
+        </li>
 {% endfor %}
+{% if current_year != "" %}
+    </ul>
+</section>
+{% endif %}
 
 {% if paginator and paginator.total_pages > 1 %}
-<nav class="pagination" role="navigation" aria-label="文章分页">
+<nav class="bw-pagination" role="navigation" aria-label="文章分页">
     {% if paginator.previous_page %}
-    <a class="newer-posts" href="{{ paginator.previous_page_path | relative_url }}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Newer</a>
+    <a class="bw-page-btn" href="{{ paginator.previous_page_path | relative_url }}">&larr; 上一页</a>
     {% else %}
-    <span class="newer-posts faded"><i class="fa fa-chevron-left" aria-hidden="true"></i> Newer</span>
+    <span class="bw-page-btn is-disabled">&larr; 上一页</span>
     {% endif %}
 
-    <span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+    <span class="bw-page-status">PAGE {{ paginator.page }} / {{ paginator.total_pages }} &middot; {{ site.posts.size }} POSTS</span>
 
     {% if paginator.next_page %}
-    <a class="older-posts" href="{{ paginator.next_page_path | relative_url }}">Older <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
+    <a class="bw-page-btn" href="{{ paginator.next_page_path | relative_url }}">下一页 &rarr;</a>
     {% else %}
-    <span class="older-posts faded">Older <i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+    <span class="bw-page-btn is-disabled">下一页 &rarr;</span>
     {% endif %}
 </nav>
 {% endif %}

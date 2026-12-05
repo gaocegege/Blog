@@ -1,10 +1,13 @@
-<p>
-    by <strong>{{ site.owner.name }}</strong> &#8212;
-    {% if page.tags and page.tags != empty %}
-    on
-    {% for tag in page.tags %}
-    <a href="{{ '/tags/' | relative_url }}#{{ tag | cgi_escape }}" data-toggle="tooltip" title="Posts tagged with {{ tag }}" rel="tag">{{ tag }}</a>{% unless forloop.last %}&nbsp;&comma;&nbsp;{% endunless %}
-    {% endfor %}
+<div class="bw-article-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    {% if page.categories and page.categories != empty %}
+        {% for category in page.categories %}
+    <a class="bw-meta-chip" href="{{ '/categories/' | relative_url }}#{{ category | cgi_escape }}">{{ category }}</a>
+        {% endfor %}
     {% endif %}
-    <strong><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time></strong>
-</p>
+    {% if page.tags and page.tags != empty %}
+        {% for tag in page.tags %}
+    <a class="bw-meta-tag" href="{{ '/tags/' | relative_url }}#{{ tag | cgi_escape }}">#{{ tag }}</a>
+        {% endfor %}
+    {% endif %}
+</div>

@@ -1,19 +1,13 @@
-<div class="summer-author-info">
-    <div class="row">
-        <section class="summer-post-author small-12 columns">
-
-            {% capture avatar_path %}/images/{{ site.owner.avatar }}{% endcapture %}
-            <img src="{{ avatar_path | relative_url }}" class="summer-post-author-avatar" alt="{{ site.owner.name }}">
-
-            <span class="author-label">Author</span>
-            <h1>{{ site.owner.name }}</h1>
-
-            <p><a href="mailto:{{ site.owner.email }}" class="author-website">{{ site.owner.email }}</a>
-            </p>
-
-            <p class="author-label">{{ site.owner.description }}
-            </p>
-
-        </section>
+<section class="bw-signoff" aria-label="作者信息">
+    {% capture avatar_path %}/images/{{ site.owner.avatar }}{% endcapture %}
+    <img src="{{ avatar_path | relative_url }}" class="bw-signoff-avatar" alt="{{ site.owner.name }}" width="44" height="44" />
+    <div class="bw-signoff-body">
+        <div class="bw-signoff-top">
+            <strong class="bw-signoff-name">{{ site.owner.name }}</strong>
+            <a class="bw-signoff-email" href="mailto:{{ site.owner.email }}">{{ site.owner.email }}</a>
+        </div>
+        {% if site.owner.description %}
+        <p class="bw-signoff-desc">{{ site.owner.description }}</p>
+        {% endif %}
     </div>
-</div>
+</section>
