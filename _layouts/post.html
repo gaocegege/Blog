@@ -51,3 +51,18 @@ layout: default
 </div>
 
 {% include footer.html %}
+
+<script>
+(function () {
+    var headings = document.querySelectorAll('.bw-article .bw-prose h2[id], .bw-article .bw-prose h3[id], .bw-article .bw-prose h4[id], .bw-article .bw-prose h5[id], .bw-article .bw-prose h6[id]');
+    headings.forEach(function (heading) {
+        if (heading.querySelector('.bw-heading-anchor')) return;
+        var anchor = document.createElement('a');
+        anchor.className = 'bw-heading-anchor';
+        anchor.setAttribute('href', '#' + heading.id);
+        anchor.setAttribute('aria-label', '链接到章节 ' + heading.textContent.trim());
+        anchor.textContent = '#';
+        heading.appendChild(anchor);
+    });
+})();
+</script>
