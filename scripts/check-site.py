@@ -5,12 +5,30 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 MAX_IMAGE_BYTES = 2 * 1024 * 1024  # 2 MiB
+DATE_FORMATS = (
+    "%Y-%m-%d",
+    "%Y-%m-%d %H:%M",
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%d %H:%M:%S %z",
+    "%Y-%m-%dT%H:%M:%S%z",
+)
+
+
+def is_valid_date(value: str) -> bool:
+    for fmt in DATE_FORMATS:
+        try:
+            datetime.strptime(value, fmt)
+            return True
+        except ValueError:
+            pass
+    return False
 
 
 def parse_args() -> argparse.Namespace:
@@ -68,6 +86,12 @@ def main() -> int:
         fm = fm_match.group(1)
         if not re.search(r"^title:[ \t]*\S+", fm, re.M):
             errors.append(f"{rel}: missing non-empty 'title' in front matter")
+
+        mod_match = re.search(r"^modified:[ \t]*(.+)$", fm, re.M)
+        if mod_match:
+            mod_val = mod_match.group(1).strip().strip("\"'")
+            if mod_val and not is_valid_date(mod_val):
+                errors.append(f"{rel}: invalid 'modified' date {mod_val!r}")
 
         cat_match = re.search(r"^category:[ \t]*(.+)$", fm, re.M)
         if cat_match:
