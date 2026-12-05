@@ -1,39 +1,12 @@
-'use strict';
-
 var summer = (function () {
-    var indexPostClass = '.summer-index-post',
-        mobileMenuButton = '.summer-mobile-menu a',
+    'use strict';
+
+    var mobileMenuButton = '.summer-mobile-menu a',
         mobileMenuCloseButton = '.summer-mobile-close-btn',
         mainMenu = '.summer-menu',
         bgCheckClass = '.bg-check',
         postBgImages = '.bg-img img',
         postCoverImg = '.summer-post-header .bg-img';
-
-    function indexPostAnimate() {
-        var posts = document.querySelectorAll(indexPostClass);
-        if (!posts.length) {
-            return;
-        }
-
-        if ('IntersectionObserver' in window) {
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('fadeInDown');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '0px 0px -15% 0px' });
-
-            posts.forEach(function (post) {
-                observer.observe(post);
-            });
-        } else {
-            posts.forEach(function (post) {
-                post.classList.add('fadeInDown');
-            });
-        }
-    }
 
     function mobileMenu() {
         var menu = document.querySelector(mainMenu);
@@ -86,7 +59,6 @@ var summer = (function () {
     }
 
     function init() {
-        indexPostAnimate();
         postHeaderCoverImg();
         mobileMenu();
         headerTitlesBackgroundCheck();

@@ -248,7 +248,6 @@ footer, header, main {
     }
 }
 .summer-content .summer-index-post {
-    visibility: hidden;
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
     border-bottom: .0625rem solid #d9d9d9
@@ -485,41 +484,6 @@ nav.pagination .older-posts .fa {
     .summer-site-footer .social-icons {
         text-align: right;
         float: right
-    }
-}
-.fadeInDown {
-    -webkit-animation-duration: 1s;
-    animation-duration: 1s;
-    -webkit-animation-fill-mode: both;
-    animation-fill-mode: both;
-    -webkit-animation-name: fadeInDown;
-    animation-name: fadeInDown;
-    visibility: visible!important
-}
-@-webkit-keyframes fadeInDown {
-    0% {
-        opacity: 0;
-        -webkit-transform: translateY(-20px);
-        transform: translateY(-20px)
-    }
-    100% {
-        opacity: 1;
-        -webkit-transform: translateY(0);
-        transform: translateY(0)
-    }
-}
-@keyframes fadeInDown {
-    0% {
-        opacity: 0;
-        -webkit-transform: translateY(-20px);
-        -ms-transform: translateY(-20px);
-        transform: translateY(-20px)
-    }
-    100% {
-        opacity: 1;
-        -webkit-transform: translateY(0);
-        -ms-transform: translateY(0);
-        transform: translateY(0)
     }
 }
 .tag-template .summer-index-post:first-of-type {
@@ -1242,4 +1206,286 @@ img.mfp-img {
     transform-origin-x: 50%;
     transform-origin-y: 0;
     transform-origin-z: initial
+}
+
+/* Monochrome minimalist homepage layout */
+.home-template {
+    background: #ffffff;
+    color: #111111;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+.home-template ::selection {
+    background: #111111;
+    color: #ffffff;
+}
+.home-template main {
+    background: transparent;
+}
+.bw-home-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 1.5rem;
+}
+.bw-home-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #111111;
+}
+.bw-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+}
+.bw-brand:hover,
+.bw-brand:focus {
+    color: #111111;
+}
+.bw-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border: 1px solid #111111;
+    border-radius: 0;
+    display: block;
+}
+.bw-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+.bw-nav-link {
+    display: inline-block;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #111111;
+    background: #ffffff;
+    border: 1px solid #111111;
+    border-radius: 0;
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.bw-nav-link:hover,
+.bw-nav-link.is-active {
+    background: #111111;
+    color: #ffffff;
+}
+.bw-year-group {
+    margin-top: 2rem;
+}
+.bw-year-group:first-child {
+    margin-top: 1.5rem;
+}
+.bw-year-header {
+    padding: 0 0 0.45rem;
+    border-bottom: 1px solid #111111;
+}
+.bw-year-heading {
+    margin: 0;
+    padding: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #111111;
+}
+.bw-post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.bw-post-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.6rem;
+    margin: 0 -0.6rem;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+    transition: background-color 0.12s ease;
+}
+.bw-post-row:hover {
+    background: #f4f4f4;
+}
+.bw-post-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    min-width: 0;
+    flex: 1;
+}
+.bw-post-date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    color: #666666;
+    flex-shrink: 0;
+}
+.bw-post-link {
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #111111;
+    text-decoration: none;
+    word-break: break-word;
+}
+.bw-post-link:hover {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.bw-post-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+.bw-post-cat {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 0;
+    background: #ffffff;
+    color: #555555;
+    text-decoration: none;
+    transition: border-color 0.12s ease, color 0.12s ease;
+}
+.bw-post-cat:hover {
+    border-color: #111111;
+    color: #111111;
+}
+.bw-post-arrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: #888888;
+    transition: transform 0.12s ease, color 0.12s ease;
+}
+.bw-post-row:hover .bw-post-arrow {
+    color: #111111;
+    transform: translateX(2px);
+}
+.bw-pagination {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    color: #666666;
+}
+.bw-page-btn {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #111111;
+    border-radius: 0;
+    color: #111111;
+    background: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.bw-page-btn:hover:not(.is-disabled) {
+    background: #111111;
+    color: #ffffff;
+}
+.bw-page-btn.is-disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.home-template .summer-site-footer,
+.home-template .summer-site-footer.with-bg-cover {
+    background: transparent;
+    color: #666666;
+    max-width: 732px;
+    width: calc(100% - 3rem);
+    margin: 1.5rem auto 0;
+    padding: 1.5rem 0 3rem;
+    border-top: 1px dashed #111111;
+}
+.home-template .summer-site-footer .flink {
+    text-align: left;
+    padding: 0 0 1.15rem;
+    color: #666666;
+    font-size: 0.78rem;
+    line-height: 1.85;
+}
+.home-template .summer-site-footer .flink h4 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0 0 0.4rem;
+}
+.home-template .summer-site-footer .flink a {
+    color: #666666;
+    text-decoration: none;
+}
+.home-template .summer-site-footer .flink a:hover {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.home-template .summer-site-footer .copyright,
+.home-template .summer-site-footer .social-icons {
+    width: auto;
+    float: none;
+    padding: 0;
+    text-align: left;
+    color: #666666;
+    font-size: 0.78rem;
+}
+.home-template .summer-site-footer .copyright a {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.home-template .summer-site-footer .social-icons {
+    margin-top: 0.75rem;
+}
+.home-template .summer-site-footer .social-icons .fa-circle {
+    display: none;
+}
+.home-template .summer-site-footer .social-icons a {
+    color: #666666;
+    margin-right: 0.5rem;
+}
+.home-template .summer-site-footer .social-icons a:hover {
+    color: #111111;
+}
+@media only screen and (max-width: 40.062em) {
+    .bw-home-shell {
+        padding: 1.5rem 1.1rem 1.25rem;
+    }
+    .bw-post-row {
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.65rem 0.45rem;
+        margin: 0 -0.45rem;
+    }
+    .bw-post-meta-right {
+        padding-left: 3.6rem;
+    }
+    .bw-post-arrow {
+        display: none;
+    }
+    .home-template .summer-site-footer,
+    .home-template .summer-site-footer.with-bg-cover {
+        width: calc(100% - 2.2rem);
+    }
 }

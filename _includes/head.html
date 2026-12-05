@@ -80,7 +80,7 @@ gtag('config', 'G-QKG9RYFPSS');
 
 
     <!-- <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700|Open+Sans:400,600,300,800,700' rel='stylesheet' type='text/css'> -->
-    <link rel="stylesheet" href="{{ '/assets/css/site.min.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.chart %}
     <!-- amCharts javascript sources -->
     <script src="{{ '/assets/js/vendor/amcharts/amcharts.js' | relative_url }}"></script>
