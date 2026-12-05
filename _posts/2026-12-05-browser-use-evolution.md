@@ -12,7 +12,7 @@ comments: true
 featured: true
 ---
 
-最近花了一点时间，研究了两个 browser use 的产品。一个是 OpenAI 的 Codex App，另一个是国内一家创业团队在做的 ego lite。Codex 的 browser use 的效果非常好，ego lite 也是最近特别🔥的产品，他俩的哲学是类似的，但是设计和实现挺有差异，很有趣。
+最近花了一点时间，研究了两个 browser use 的产品。一个是 OpenAI 的 Codex App，另一个是 ego lite。Codex 的 browser use 的效果非常好，ego lite 也是最近特别🔥的产品，他俩的哲学是类似的，但是设计和实现挺有差异，很有趣。
 
 ## 上一代方案为什么不太行
 
