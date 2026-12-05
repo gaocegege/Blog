@@ -22,6 +22,7 @@
     line-height: 1.35;
     letter-spacing: -0.015em;
     margin: 2rem 0 0.85rem;
+    scroll-margin-top: 1.5rem;
 }
 
 .bw-prose h1:not([class^="bw-"]) {
@@ -300,6 +301,37 @@
 .bw-prose p[align="center"] img {
     display: inline-block;
     margin: 0.2rem;
+}
+
+/* Heading # anchor links */
+.bw-heading-anchor {
+    margin-left: 0.4em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    font-weight: 400;
+    color: #a3a3a3;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.bw-prose h2:hover .bw-heading-anchor,
+.bw-prose h3:hover .bw-heading-anchor,
+.bw-prose h4:hover .bw-heading-anchor,
+.bw-prose h5:hover .bw-heading-anchor,
+.bw-prose h6:hover .bw-heading-anchor,
+.bw-heading-anchor:focus-visible {
+    opacity: 1;
+}
+
+.bw-heading-anchor:hover {
+    color: #111111;
+}
+
+@media (hover: none) {
+    .bw-heading-anchor {
+        opacity: 0.55;
+    }
 }
 
 @media only screen and (max-width: 40.062em) {
