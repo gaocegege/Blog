@@ -38,20 +38,10 @@ links:
     url: /
     external: false
     icon: home
-  - title: 编程
-    url: /featured
-  - title: 消遣
-    url: /relaxed
   - title: 分类
     url: /categories
   - title: 关于我
     url: /about
-  - title: 博客数据统计
-    url: /analytics
-  - title: 开源项目
-    url: /opensource
-  # - title: Link
-  #   url: /link
   - title: RSS
     url: /rss.xml
 

@@ -31,9 +31,6 @@ description: "根据标签排序的索引"
                 <time class="bw-post-date" datetime="{{ post.date | date_to_xmlschema }}" itemprop="datePublished">{{ post.date | date: "%Y-%m-%d" }}</time>
                 <a class="bw-post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
             </div>
-            <div class="bw-post-meta-right">
-                <span class="bw-post-arrow" aria-hidden="true">&rarr;</span>
-            </div>
         </li>
         {% endif %}
     {% endfor %}

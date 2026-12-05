@@ -29,14 +29,6 @@ description: "比较有质量的博文"
                 <time class="bw-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
                 <a class="bw-post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
             </div>
-            <div class="bw-post-meta-right">
-                {% if post.categories and post.categories != empty %}
-                    {% for category in post.categories %}
-                <a class="bw-post-cat" href="{{ '/categories/' | relative_url }}#{{ category | cgi_escape }}">{{ category }}</a>
-                    {% endfor %}
-                {% endif %}
-                <span class="bw-post-arrow" aria-hidden="true">&rarr;</span>
-            </div>
         </li>
 {% endif %}
 {% endfor %}
