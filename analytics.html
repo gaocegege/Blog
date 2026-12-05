@@ -49,26 +49,22 @@ chart: true
       "valueField": "number-of-posts",
       "allLabels": [],
       "balloon": {},
-      // "legend": {
-      //   "align": "center",
-      //   "markerType": "square"
-      // },
       "titles": [],
       "dataProvider": [
 {% assign tags_list = site.categories %}  
   {% if tags_list.first[0] == null %}
     {% for tag in tags_list %} 
         {
-          "category": "{{ tag | capitalize }}",
-          "number-of-posts": {{ site.tags[tag].size }}
-        },
+          "category": {{ tag | capitalize | jsonify }},
+          "number-of-posts": {{ site.categories[tag].size }}
+        }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   {% else %}
     {% for tag in tags_list %} 
         {
-          "category": "{{ tag[0] | capitalize }}",
+          "category": {{ tag[0] | capitalize | jsonify }},
           "number-of-posts": {{ tag[1].size }}
-        },
+        }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   {% endif %}
 {% assign tags_list = nil %}
@@ -87,18 +83,18 @@ chart: true
   {% if tags_list.first[0] == null %}
     {% for tag in tags_list %} 
         {
-          "category": "{{ tag | capitalize }}",
+          "category": {{ tag | capitalize | jsonify }},
           "number-of-posts": {{ site.tags[tag].size }},
           "color": "#0E8ED0"
-        },
+        }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   {% else %}
     {% for tag in tags_list %} 
         {
-          "category": "{{ tag[0] | capitalize }}",
+          "category": {{ tag[0] | capitalize | jsonify }},
           "number-of-posts": {{ tag[1].size }},
           "color": "#0E8ED0"
-        },
+        }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   {% endif %}
 {% assign tags_list = nil %}
@@ -117,15 +113,12 @@ chart: true
         "type": "column",
         "valueField": "number-of-posts"
     }],
+    "chartScrollbar": {},
     "chartCursor": {
         "categoryBalloonEnabled": false,
         "cursorAlpha": 0,
+        "cursorPosition": "mouse",
         "zoomable": false
-    },
-    // "rotate": true,
-    "chartScrollbar": {},
-    "chartCursor": {
-        "cursorPosition": "mouse"
     },
     "categoryField": "category",
     "categoryAxis": {
@@ -136,43 +129,11 @@ chart: true
     }
   );
 
-// var chart = AmCharts.makeChart("date",{
-//   "type": "serial",
-//   "theme": "patterns",
-//   "categoryField": "category",
-//   "graphs": [
-//     {
-//       "valueField": "value"
-//     }
-//   ],
-//   "dataProvider": [
-//     {
-//       "category": "category 1",
-//       "value": 8,
-//     },
-//     {
-//       "category": "category 2",
-//       "value": 4,
-//     }
-//   ]
-// });
   var chart = AmCharts.makeChart("date", {
     "type": "serial",
     "theme": "none",
      "pathToImages": "https://www.amcharts.com/lib/3/images/",
      "balloonText": "[[title]]<br><span style='font-size:14px'><b>[[value]]</b></span>",
-    // "valueAxes": [{
-    //     "logarithmic": true,
-    //     "dashLength": 1,
-    //     "guides": [{
-    //         "dashLength": 6,
-    //         "inside": true,
-    //         "label": "average",
-    //         "lineAlpha": 1,
-    //         "value": 90.4
-    //     }],
-    //     "position": "left"
-    // }],
     "graphs": [{
         "bullet": "round",
         "id": "g1",
@@ -203,14 +164,14 @@ chart: true
     {% for post in post_list reversed %}{% if post.date == last_time %}{% assign count = count | plus: 1 %}{% else %}
     {
       "date": "{{ last_time | date: "%Y-%m-%d" }}",
-      "count": "{{ count }}",
+      "count": {{ count }},
       "color": "#0E8ED0"
     },{% assign last_time = post.date %}{% assign count = 1 %}{% endif %}{% endfor %}
     {
       "date": "{{ last_time | date: "%Y-%m-%d" }}",
-      "count": "{{ count }}",
+      "count": {{ count }},
       "color": "#0E8ED0"
-    },{% assign last_time = nil %}{% assign count = nil %}
+    }{% assign last_time = nil %}{% assign count = nil %}
     ]
 });
 

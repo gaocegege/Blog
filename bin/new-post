@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -16,11 +18,51 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("title", help="Post title")
     parser.add_argument("--category", required=True, help="Primary category used by the legacy permalink")
     parser.add_argument("--section", choices=("tech", "life"), default="tech")
+    parser.add_argument("--tags", default="", help="Comma-separated list of tags")
+    parser.add_argument("--description", default="", help="Short post description for SEO/meta tags")
     return parser.parse_args()
 
 
 def yaml_string(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
+
+
+def format_tags(raw_tags: str) -> str:
+    tags = [tag.strip() for tag in raw_tags.split(",") if tag.strip()]
+    if not tags:
+        return "[]"
+    return "[" + ", ".join(yaml_string(tag) for tag in tags) + "]"
+
+
+def warn_category_casing(posts_dir: Path, category: str) -> None:
+    """Warn if the requested category differs only in letter case from existing posts."""
+    counts: Counter[str] = Counter()
+    for post in posts_dir.glob("*.md"):
+        try:
+            text = post.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        match = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
+        if not match:
+            continue
+        cat_match = re.search(r"^category:[ \t]*(.+)$", match.group(1), re.M)
+        if not cat_match:
+            continue
+        existing = cat_match.group(1).strip().strip("\"'")
+        if existing:
+            counts[existing] += 1
+
+    conflicts = [
+        (name, count)
+        for name, count in counts.items()
+        if name.lower() == category.lower() and name != category
+    ]
+    if conflicts:
+        details = ", ".join(f"{name!r} ({count})" for name, count in sorted(conflicts))
+        print(
+            f"Warning: category {category!r} differs only in case from existing category: {details}",
+            file=sys.stderr,
+        )
 
 
 def main() -> None:
@@ -30,18 +72,24 @@ def main() -> None:
 
     today = date.today().isoformat()
     repository = Path(__file__).resolve().parents[1]
-    destination = repository / "_posts" / f"{today}-{args.slug}.md"
+    posts_dir = repository / "_posts"
+    warn_category_casing(posts_dir, args.category)
+
+    destination = posts_dir / f"{today}-{args.slug}.md"
     if destination.exists():
         raise SystemExit(f"post already exists: {destination}")
+
+    desc_line = f"description: {yaml_string(args.description)}" if args.description else "description:"
+    tags_value = format_tags(args.tags)
 
     content = f"""---
 layout: post
 title: {yaml_string(args.title)}
-description:
+{desc_line}
 headline:
 modified: {today}
 category: {yaml_string(args.category)}
-tags: []
+tags: {tags_value}
 section: {args.section}
 imagefeature:
 mathjax: false

@@ -3,7 +3,7 @@
 
 (function() {
 
-    if ($('.post-template:not(.page)').length) {
+    if (document.querySelector('.post-template:not(.page)')) {
 
         // detect if IE : from http://stackoverflow.com/a/16657946      
         var ie = (function(){
@@ -72,8 +72,12 @@
             isRevealed, 
             noscroll,
             isAnimating,
-            container = document.getElementById( 'summer-post-container' ) || document,
-            trigger = container.querySelector( 'button.trigger' );
+            container = document.getElementById( 'summer-post-container' ),
+            trigger = container ? container.querySelector( 'button.trigger' ) : null;
+
+        if (!container) {
+            return;
+        }
 
         function scrollY() {
             return window.pageYOffset || docElem.scrollTop;
@@ -88,8 +92,8 @@
                 window.scrollTo( 0, 0 );
             }
 
-            if( $(container).hasClass('notrans')) {
-                $(container).removeClass('notrans');
+            if( container.classList.contains('notrans') ) {
+                container.classList.remove('notrans');
                 return false;
             }
 
@@ -109,12 +113,12 @@
             isAnimating = true;
             
             if( reveal ) {
-                $(container).addClass('modify');
+                container.classList.add('modify');
             }
             else {
                 noscroll = true;
                 disable_scroll();
-                $(container).removeClass('modify');
+                container.classList.remove('modify');
             }
 
             // simulating the end of the transition:
@@ -125,7 +129,9 @@
                     noscroll = false;
                     enable_scroll();
                 }
-                BackgroundCheck.refresh();
+                if (typeof BackgroundCheck !== 'undefined') {
+                    BackgroundCheck.refresh();
+                }
             }, 600 );
         }
 
@@ -137,13 +143,15 @@
 
         if( pageScroll ) {
             isRevealed = true;
-            $(container).addClass('notrans');
-            $(container).addClass('modify');
+            container.classList.add('notrans');
+            container.classList.add('modify');
         }
 
         window.addEventListener( 'scroll', scrollPage );
 
-        trigger.addEventListener( 'click', function() { toggle( 'reveal' ); } );
+        if (trigger) {
+            trigger.addEventListener( 'click', function() { toggle( 'reveal' ); } );
+        }
     
     }
 

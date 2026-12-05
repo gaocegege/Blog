@@ -8,14 +8,19 @@ layout: null
     </url>
     
     {% for page in site.pages %}
+    {% if page.layout and page.url != '/' and page.url != '/404.html' %}
+    {% unless page.url contains '/page' %}
     <url>
         <loc>{{ page.url | absolute_url }}</loc>
     </url>
+    {% endunless %}
+    {% endif %}
     {% endfor %}
 
     {% for post in site.posts %}
     <url>
         <loc>{{ post.url | absolute_url }}</loc>
+        <lastmod>{{ post.modified | default: post.date | date_to_xmlschema }}</lastmod>
     </url>
     {% endfor %}
 </urlset>

@@ -12,7 +12,7 @@ body {
     line-height: 1
 }
 h1, h2, h3, h4, h5, h6 {
-    font-family: "arial", "heltivitar", "Hiragino Sans GB", "STHeiti", "Microsoft YaHei", "WenQuanYi Micro Hei";
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
 }
 .summer-parallax-background {
     position: fixed;
@@ -635,125 +635,39 @@ figcaption {
     -moz-border-radius: 4px;
     border-radius: 4px
 }
-/*.highlight .c {
-    color: #3F6B5B;
-    font-weight: 700
+.highlight,
+.highlighter-rouge pre.highlight {
+    background-color: #fff;
+    color: #4d4d4c;
+    overflow-x: auto
 }
-.highlight .err, .highlight .g {
-    color: #000
+.highlight .c, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .cd {
+    color: #8e908c
 }
-.highlight .k {
-    color: #F06F00;
-    font-weight: 700
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .nt, .highlight .gd, .highlight .sr, .highlight .err {
+    color: #c82829
 }
-.highlight .l, .highlight .n, .highlight .o, .highlight .p, .highlight .x {
-    color: #000
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il, .highlight .nb, .highlight .bp, .highlight .no, .highlight .kt, .highlight .cp {
+    color: #f5871f
 }
-.highlight .cm {
-    color: #3F6B5B;
-    font-weight: 700
+.highlight .na {
+    color: #eab700
 }
-.highlight .cp {
-    color: #1071CE;
-    font-weight: 700;
-    text-decoration: underline
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .ss, .highlight .gi {
+    color: #718c00
 }
-.highlight .c1, .highlight .cs {
-    color: #3F6B5B;
-    font-weight: 700
+.highlight .nf, .highlight .nc, .highlight .nn, .highlight .gh, .highlight .gu {
+    color: #4271ae
 }
-.highlight .gd {
-    color: #2020ff;
-    background-color: #c8f2ea
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .ow {
+    color: #8959a8
 }
 .highlight .ge {
-    color: #000
+    font-style: italic
 }
-.highlight .gr {
-    color: #fff;
-    background-color: red
-}
-.highlight .gh {
-    color: #1014AD;
+.highlight .gs {
     font-weight: 700
 }
-.highlight .gi {
-    color: #000
-}
-.highlight .go {
-    color: #4000ff;
-    font-weight: 700;
-    background-color: #EFEFF7
-}
-.highlight .gp, .highlight .gs {
-    color: #000
-}
-.highlight .gu {
-    color: #1014AD;
-    font-weight: 700
-}
-.highlight .gt {
-    color: #EB1513;
-    font-weight: 700
-}
-.highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr {
-    color: #F06F00;
-    font-weight: 700
-}
-.highlight .kt {
-    color: #012363;
-    text-decoration: underline
-}
-.highlight .ld {
-    color: #000
-}
-.highlight .m {
-    color: #00C226;
-    text-decoration: underline
-}
-.highlight .na, .highlight .nb, .highlight .nc, .highlight .s {
-    color: #000
-}
-.highlight .no {
-    color: #B91F49;
-    text-decoration: underline
-}
-.highlight .nd {
-    color: #000
-}
-.highlight .ni {
-    color: #e00;
-    font-weight: 700
-}
-.highlight .ne, .highlight .nf, .highlight .nl, .highlight .nn, .highlight .nx, .highlight .py {
-    color: #000
-}
-.highlight .nt {
-    color: #F06F00;
-    font-weight: 700
-}
-.highlight .nv {
-    color: #012363;
-    text-decoration: underline
-}
-.highlight .ow, .highlight .w {
-    color: #000
-}
-.highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo {
-    color: #00C226;
-    text-decoration: underline
-}
-.highlight .bp, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sr, .highlight .ss, .highlight .sx {
-    color: #000
-}
-.highlight .vc, .highlight .vg, .highlight .vi {
-    color: #012363;
-    text-decoration: underline
-}
-.highlight .il {
-    color: #00C226;
-    text-decoration: underline
-}*/
 .chart {
     max-width: 56.25rem;
     margin-right: auto;
