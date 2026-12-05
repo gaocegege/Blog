@@ -1,8 +1,9 @@
 /* Unified monochrome prose & code-block styling */
 .bw-prose {
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: 400;
     line-height: 1.85;
-    color: #1f1f1f;
+    color: #111111;
     word-wrap: break-word;
 }
 
@@ -29,8 +30,6 @@
 
 .bw-prose h2 {
     font-size: 1.32rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
 }
 
 .bw-prose h3 {
@@ -47,15 +46,22 @@
 
 .bw-prose a {
     color: #111111;
-    text-decoration: underline;
-    text-decoration-color: rgba(17, 17, 17, 0.38);
-    text-underline-offset: 3px;
-    transition: background-color 0.12s ease, text-decoration-color 0.12s ease;
+    text-decoration: none;
+    background: #f2f2f2;
+    padding: 0.04em 0.25em;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .bw-prose a:hover {
-    background-color: #f4f4f4;
-    text-decoration-color: #111111;
+    background-color: #e2e2e2;
+    color: #000000;
+    text-decoration: none;
+}
+
+.bw-prose a:has(img),
+.bw-prose p[align="center"] a {
+    background: transparent;
+    padding: 0;
 }
 
 .bw-prose ul,
@@ -74,12 +80,20 @@
     margin-bottom: 0.35rem;
 }
 
+.bw-prose em {
+    font-family: 'Blog Kai', Palatino, 'Palatino Linotype', 'Book Antiqua', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+    font-style: normal;
+}
+
 .bw-prose blockquote {
+    font-family: 'Blog Kai', Palatino, 'Palatino Linotype', 'Book Antiqua', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+    font-size: 16px;
+    line-height: 1.8;
     margin: 1.5rem 0;
     padding: 0.75rem 1.1rem;
     border-left: 2px solid #111111;
     background: #fafafa;
-    color: #444444;
+    color: #333333;
 }
 
 .bw-prose blockquote p:last-child {
@@ -113,8 +127,9 @@
 }
 
 .bw-prose figcaption {
+    font-family: 'Blog Kai', Palatino, 'Palatino Linotype', 'Kaiti SC', 'STKaiti', serif;
     text-align: center;
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     color: #666666;
 }
 
@@ -146,7 +161,7 @@
 
 /* Inline code */
 .bw-prose code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', 'Blog Kai', 'Kaiti SC', monospace;
     font-size: 0.86em;
     padding: 0.12em 0.36em;
     background: #f4f4f4;
@@ -180,6 +195,7 @@
 
 .bw-prose pre code,
 .bw-prose .highlight pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', 'Blog Kai', 'Kaiti SC', monospace;
     display: block;
     padding: 0;
     margin: 0;

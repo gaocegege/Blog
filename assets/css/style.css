@@ -1,3 +1,9 @@
+@font-face {
+    font-family: 'Blog Kai';
+    src: local('Kaiti SC'), local('Kaiti'), local('STKaiti'), local('楷体'), local('SimKai'), local('AR PL KaitiM GB'), local('DFKai-SB'), local('FandolKai');
+    unicode-range: U+4E00-9FFF, U+2014, U+2018-2019, U+201C-201D, U+2026, U+3000-303F, U+FF00-FFEF;
+}
+
 *,
 *::before,
 *::after {
@@ -10,9 +16,8 @@ body {
     padding: 0;
     background: #ffffff;
     color: #111111;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-family: Palatino, 'Palatino Linotype', 'Palatino LT STD', 'Book Antiqua', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -48,7 +53,7 @@ body {
     justify-content: space-between;
     gap: 0.9rem 1.25rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid #111111;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .bw-brand {
@@ -86,34 +91,36 @@ body {
 .bw-nav-link {
     display: inline-block;
     padding: 0.22rem 0.55rem;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 500;
     line-height: 1.4;
     color: #111111;
     background: #ffffff;
-    border: 1px solid #111111;
+    border: 1px solid #d4d4d4;
     border-radius: 0;
     text-decoration: none;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
 .bw-nav-link:hover,
 .bw-nav-link.is-active {
     background: #111111;
+    border-color: #111111;
     color: #ffffff;
 }
 
 /* Page & article headers */
 .bw-page-header {
     padding: 1.75rem 0 1.25rem;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+    border-bottom: 1px solid #e5e5e5;
     margin-bottom: 1.5rem;
 }
 
 .bw-page-title {
     margin: 0;
-    font-size: 1.75rem;
+    font-size: 1.8rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.35;
     letter-spacing: -0.02em;
     color: #111111;
 }
@@ -126,7 +133,7 @@ body {
 
 .bw-article-header {
     padding: 1.75rem 0 1.35rem;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+    border-bottom: 1px solid #e5e5e5;
     margin-bottom: 1.75rem;
 }
 
@@ -164,15 +171,13 @@ body {
 
 .bw-meta-tag:hover {
     color: #111111;
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .bw-article-title {
     margin: 0;
-    font-size: 1.85rem;
+    font-size: 1.95rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.38;
     letter-spacing: -0.02em;
     color: #111111;
     word-break: break-word;
@@ -200,7 +205,7 @@ body {
 
 .bw-year-header {
     padding: 0 0 0.45rem;
-    border-bottom: 1px solid #111111;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .bw-year-heading {
@@ -224,14 +229,13 @@ body {
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.72rem 0.6rem;
+    padding: 0.62rem 0.6rem;
     margin: 0 -0.6rem;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.14);
     transition: background-color 0.12s ease;
 }
 
 .bw-post-row:hover {
-    background: #f4f4f4;
+    background: #f5f5f5;
 }
 
 .bw-post-main {
@@ -251,18 +255,16 @@ body {
 }
 
 .bw-post-link {
-    font-size: 0.96rem;
+    font-size: 1.02rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #111111;
     text-decoration: none;
     word-break: break-word;
 }
 
 .bw-post-link:hover {
-    color: #111111;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: #000000;
 }
 
 .bw-post-meta-right {
@@ -358,16 +360,17 @@ body {
 .bw-page-btn {
     display: inline-block;
     padding: 0.35rem 0.75rem;
-    border: 1px solid #111111;
+    border: 1px solid #d4d4d4;
     border-radius: 0;
     color: #111111;
     background: #ffffff;
     text-decoration: none;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
 .bw-page-btn:hover:not(.is-disabled) {
     background: #111111;
+    border-color: #111111;
     color: #ffffff;
 }
 
@@ -397,7 +400,7 @@ body {
 .bw-post-nav {
     margin-top: 2.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(17, 17, 17, 0.16);
+    border-top: 1px solid #e5e5e5;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
@@ -518,7 +521,6 @@ body {
 
 .bw-signoff-email:hover {
     color: #111111;
-    text-decoration: underline;
 }
 
 .bw-signoff-desc {
@@ -534,7 +536,7 @@ body {
 .bw-section-heading {
     margin: 0 0 1rem;
     padding-bottom: 0.45rem;
-    border-bottom: 1px solid #111111;
+    border-bottom: 1px solid #e5e5e5;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.82rem;
     font-weight: 700;
@@ -542,7 +544,7 @@ body {
     color: #111111;
 }
 
-/* Unified dashed-divider footer across all pages */
+/* Unified clean footer across all pages */
 .summer-site-footer {
     background: transparent;
     color: #666666;
@@ -550,7 +552,7 @@ body {
     width: calc(100% - 3rem);
     margin: 1.5rem auto 0;
     padding: 1.5rem 0 3rem;
-    border-top: 1px dashed #111111;
+    border-top: 1px solid #e5e5e5;
 }
 
 .summer-site-footer .flink {
@@ -578,8 +580,6 @@ body {
 
 .summer-site-footer .flink a:hover {
     color: #111111;
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .summer-site-footer .copyright {
@@ -590,8 +590,12 @@ body {
 
 .summer-site-footer .copyright a {
     color: #111111;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
+}
+
+.summer-site-footer .copyright a:hover {
+    color: #000000;
+    background: #f2f2f2;
 }
 
 .summer-site-footer .social-icons {
