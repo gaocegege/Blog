@@ -49,17 +49,17 @@ tags: [高策, 上海交通大学, 软件工程]
 {% if paginator and paginator.total_pages > 1 %}
 <nav class="bw-pagination" role="navigation" aria-label="文章分页">
     {% if paginator.previous_page %}
-    <a class="bw-page-btn" href="{{ paginator.previous_page_path | relative_url }}">&lt; 上一页 &gt;</a>
+    <a class="bw-page-btn" href="{{ paginator.previous_page_path | relative_url }}">&larr; 上一页</a>
     {% else %}
-    <span class="bw-page-btn is-disabled">&lt; 上一页 &gt;</span>
+    <span class="bw-page-btn is-disabled">&larr; 上一页</span>
     {% endif %}
 
     <span class="bw-page-status">PAGE {{ paginator.page }} / {{ paginator.total_pages }} &middot; {{ site.posts.size }} POSTS</span>
 
     {% if paginator.next_page %}
-    <a class="bw-page-btn" href="{{ paginator.next_page_path | relative_url }}">&lt; 下一页 &gt;</a>
+    <a class="bw-page-btn" href="{{ paginator.next_page_path | relative_url }}">下一页 &rarr;</a>
     {% else %}
-    <span class="bw-page-btn is-disabled">&lt; 下一页 &gt;</span>
+    <span class="bw-page-btn is-disabled">下一页 &rarr;</span>
     {% endif %}
 </nav>
 {% endif %}

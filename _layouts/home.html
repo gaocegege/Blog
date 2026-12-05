@@ -1,22 +1,10 @@
 ---
 layout: default
 ---
-<div class="bw-home-shell">
-    <header class="bw-home-header">
-        {% capture logo_path %}/images/{{ site.logo }}{% endcapture %}
-        <a class="bw-brand" href="{{ '/' | relative_url }}">
-            <img src="{{ logo_path | relative_url }}" alt="{{ site.title }}" width="32" height="32" />
-            <span>{{ site.title }}</span>
-        </a>
+<div class="bw-shell">
+    {% include navigation.html %}
 
-        <nav class="bw-nav" aria-label="主导航">
-            {% for link in site.links %}
-            <a class="bw-nav-link{% if link.url == '/' %} is-active{% endif %}" href="{% if link.external %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.title }}</a>
-            {% endfor %}
-        </nav>
-    </header>
-
-    <main class="bw-home-main" role="main">
+    <main class="bw-main" role="main">
         {{ content }}
     </main>
 </div>

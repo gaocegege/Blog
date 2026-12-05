@@ -5,7 +5,6 @@ import CleanCSS from 'clean-css'
 const sourceFiles = [
   'assets/css/font-awesome.min.css',
   'assets/css/vendor/normalize.css',
-  'assets/css/vendor/foundation.min.css',
   'assets/css/vendor/nprogress.css',
   'assets/css/style.css',
   'assets/css/post.css',
