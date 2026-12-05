@@ -3,7 +3,6 @@ description:      江湖小虾米
 logo:             gaocegege.jpg
 background:
 comments_sys:     giscus
-disqus_shortname: blogofcece
 share:            true
 highlight:        true
 dropcap:          true
@@ -64,5 +63,4 @@ kramdown:
   entity_output: as_char
   toc_levels: 1..6
 
-include: [".htaccess"]
 exclude: ["bin", "scripts", "vendor", "README.md", "lib", "config.rb", "Gemfile", "Capfile", "Gemfile.lock", "config", "log", "Rakefile", "Rakefile.rb", "tmp", "less", "*.sublime-project", "*.sublime-workspace", "test", "spec", "Gruntfile.js", "package.json", "node_modules"]
