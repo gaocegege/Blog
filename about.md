@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /about/index.html
-title: 关于高策
+title: 关于 gaocegege
 tags: [SJTU, SE]
 imagefeature:
 comments: true

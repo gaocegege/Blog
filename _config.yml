@@ -1,9 +1,8 @@
-title:            高策
+title:            gaocegege
 description:      江湖小虾米
 logo:             gaocegege.jpg
 background:
 comments_sys:     giscus
-share:            true
 highlight:        true
 dropcap:          true
 # Public site: https://gaocegege.com/Blog
@@ -13,7 +12,7 @@ baseurl:          /Blog
 
 # Owner/author information
 owner:
-  name:           高策
+  name:           gaocegege
   avatar:         gaocegege.jpg
   email:          gaocegege@hotmail.com
   wechat:         270863799
