@@ -82,6 +82,17 @@ gtag('config', 'G-QKG9RYFPSS');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+    try {
+        var t = localStorage.getItem('bw-theme');
+        if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+        }
+    } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/site.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.chart %}
     <!-- amCharts javascript sources -->

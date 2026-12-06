@@ -14,5 +14,63 @@
 {% endif %}
 <body class="{{ body_class }}" itemscope itemtype="https://schema.org/WebPage">
 {{ content }}
+<script>
+(function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('bw-theme-toggle');
+    var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+    function getEffectiveTheme() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') {
+            return explicit;
+        }
+        return mq && mq.matches ? 'dark' : 'light';
+    }
+
+    function syncButton(theme) {
+        if (!btn) return;
+        var isDark = theme === 'dark';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+    }
+
+    function syncGiscus(theme) {
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+        }
+    }
+
+    syncButton(getEffectiveTheme());
+
+    if (btn) {
+        btn.addEventListener('click', function () {
+            var next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try {
+                localStorage.setItem('bw-theme', next);
+            } catch (e) {}
+            syncButton(next);
+            syncGiscus(next);
+        });
+    }
+
+    if (mq) {
+        var onChange = function () {
+            if (!root.getAttribute('data-theme')) {
+                var theme = getEffectiveTheme();
+                syncButton(theme);
+                syncGiscus(theme);
+            }
+        };
+        if (mq.addEventListener) {
+            mq.addEventListener('change', onChange);
+        } else if (mq.addListener) {
+            mq.addListener(onChange);
+        }
+    }
+})();
+</script>
 </body>
 </html>
