@@ -16,6 +16,14 @@
         return;
     }
 
+    function getGiscusTheme() {
+        var explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') {
+            return explicit;
+        }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
     function loadGiscus() {
         if (loaded) {
             return;
@@ -34,7 +42,7 @@
         script.setAttribute('data-term', {{ giscus_term | jsonify }});
         script.setAttribute('data-reactions-enabled', '1');
         script.setAttribute('data-emit-metadata', '0');
-        script.setAttribute('data-theme', 'light');
+        script.setAttribute('data-theme', getGiscusTheme());
         script.setAttribute('data-lang', 'zh-CN');
         container.appendChild(script);
     }

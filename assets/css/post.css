@@ -3,7 +3,7 @@
     font-size: 17px;
     font-weight: 400;
     line-height: 1.85;
-    color: #111111;
+    color: var(--ink);
     word-wrap: break-word;
 }
 
@@ -17,7 +17,7 @@
 .bw-prose h4:not([class^="bw-"]),
 .bw-prose h5:not([class^="bw-"]),
 .bw-prose h6:not([class^="bw-"]) {
-    color: #111111;
+    color: var(--ink);
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: -0.015em;
@@ -46,16 +46,16 @@
 }
 
 .bw-prose a:not([class^="bw-"]) {
-    color: #111111;
+    color: var(--ink);
     text-decoration: none;
-    background: #f2f2f2;
+    background: var(--surface-link);
     padding: 0.04em 0.25em;
     transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .bw-prose a:not([class^="bw-"]):hover {
-    background-color: #e2e2e2;
-    color: #000000;
+    background-color: var(--surface-link-hover);
+    color: var(--ink-strong);
     text-decoration: none;
 }
 
@@ -93,9 +93,9 @@
     line-height: 1.8;
     margin: 1.5rem 0;
     padding: 0.75rem 1.1rem;
-    border-left: 2px solid #111111;
-    background: #fafafa;
-    color: #333333;
+    border-left: 2px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink-quote);
 }
 
 .bw-prose blockquote p:last-child {
@@ -104,7 +104,7 @@
 
 .bw-prose hr {
     border: 0;
-    border-top: 1px solid rgba(17, 17, 17, 0.18);
+    border-top: 1px solid var(--border-hr);
     margin: 2rem 0;
 }
 
@@ -128,7 +128,7 @@
     font-family: 'Blog Kai', Palatino, 'Palatino Linotype', 'Kaiti SC', 'STKaiti', serif;
     text-align: center;
     font-size: 0.88rem;
-    color: #666666;
+    color: var(--ink-muted);
 }
 
 /* Tables */
@@ -145,16 +145,16 @@
 
 .bw-prose th,
 .bw-prose td {
-    border: 1px solid #d4d4d4;
+    border: 1px solid var(--border-strong);
     padding: 0.5rem 0.75rem;
     text-align: left;
     vertical-align: top;
 }
 
 .bw-prose th {
-    background: #f4f4f4;
+    background: var(--surface-inline);
     font-weight: 600;
-    color: #111111;
+    color: var(--ink);
 }
 
 /* Inline code */
@@ -162,9 +162,9 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', 'Blog Kai', 'Kaiti SC', monospace;
     font-size: 0.86em;
     padding: 0.12em 0.36em;
-    background: #f4f4f4;
-    border: 1px solid #e5e5e5;
-    color: #111111;
+    background: var(--surface-inline);
+    border: 1px solid var(--border);
+    color: var(--ink);
     word-break: break-word;
 }
 
@@ -178,12 +178,12 @@
 .bw-prose .highlight pre {
     margin: 1.5rem 0;
     padding: 1rem 1.15rem;
-    background: #f7f7f7;
-    border: 1px solid #e0e0e0;
+    background: var(--surface-code);
+    border: 1px solid var(--border-code);
     overflow-x: auto;
     line-height: 1.6;
     tab-size: 4;
-    color: #24292f;
+    color: var(--ink-code);
 }
 
 .bw-prose .highlighter-rouge pre,
@@ -224,7 +224,7 @@
 .highlight .c1,
 .highlight .cs,
 .highlight .cd {
-    color: #8e908c;
+    color: var(--hl-comment);
 }
 
 .highlight .nv,
@@ -235,7 +235,7 @@
 .highlight .gd,
 .highlight .sr,
 .highlight .err {
-    color: #c82829;
+    color: var(--hl-red);
 }
 
 .highlight .m,
@@ -249,11 +249,11 @@
 .highlight .no,
 .highlight .kt,
 .highlight .cp {
-    color: #d97706;
+    color: var(--hl-orange);
 }
 
 .highlight .na {
-    color: #b45309;
+    color: var(--hl-amber);
 }
 
 .highlight .s,
@@ -268,7 +268,7 @@
 .highlight .sx,
 .highlight .ss,
 .highlight .gi {
-    color: #4d7c0f;
+    color: var(--hl-green);
 }
 
 .highlight .nf,
@@ -276,7 +276,7 @@
 .highlight .nn,
 .highlight .gh,
 .highlight .gu {
-    color: #1d4ed8;
+    color: var(--hl-blue);
 }
 
 .highlight .k,
@@ -286,7 +286,7 @@
 .highlight .kp,
 .highlight .kr,
 .highlight .ow {
-    color: #7e22ce;
+    color: var(--hl-purple);
 }
 
 .highlight .ge {
@@ -309,7 +309,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.82em;
     font-weight: 400;
-    color: #a3a3a3;
+    color: var(--ink-faint);
     text-decoration: none;
     opacity: 0;
     transition: opacity 0.12s ease, color 0.12s ease;
@@ -325,7 +325,7 @@
 }
 
 .bw-heading-anchor:hover {
-    color: #111111;
+    color: var(--ink);
 }
 
 @media (hover: none) {
