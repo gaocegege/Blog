@@ -1,4 +1,4 @@
-# 高策的个人博客
+# gaocegege 的个人博客
 
 这是部署在 <https://gaocegege.com/Blog> 的 Jekyll 博客，使用 GitHub Pages 构建。
 
