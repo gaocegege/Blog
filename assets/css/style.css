@@ -12,7 +12,7 @@
     --surface-code: #f7f7f7;
     --surface-inline: #f4f4f4;
     --surface-link: #f2f2f2;
-    --surface-link-hover: #e2e2e2;
+    --link-underline: #7a7a7a;
     --ink: #111111;
     --ink-strong: #000000;
     --ink-quote: #333333;
@@ -47,7 +47,7 @@
     --surface-code: #171717;
     --surface-inline: #1f1f1f;
     --surface-link: #222222;
-    --surface-link-hover: #303030;
+    --link-underline: #808080;
     --ink: #e5e5e5;
     --ink-strong: #ffffff;
     --ink-quote: #c8c8c8;
@@ -79,7 +79,7 @@
         --surface-code: #171717;
         --surface-inline: #1f1f1f;
         --surface-link: #222222;
-        --surface-link-hover: #303030;
+        --link-underline: #808080;
         --ink: #e5e5e5;
         --ink-strong: #ffffff;
         --ink-quote: #c8c8c8;
