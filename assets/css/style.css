@@ -349,6 +349,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--ink);
+    scroll-margin-top: 1.5rem;
 }
 
 .bw-post-list {
@@ -479,15 +480,80 @@ body {
 }
 
 .bw-404 {
-    text-align: center;
-    padding: 1rem 0 2rem;
+    padding: 4rem 0 3rem;
 }
 
-.bw-404 img {
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto 1.5rem;
-    display: block;
+.bw-404-code {
+    margin: 0 0 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.bw-404-title {
+    margin: 0 0 0.75rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.bw-404-desc {
+    margin: 0 0 1.75rem;
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+}
+
+.bw-404-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bw-link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bw-link-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding: 0.7rem 0.6rem;
+    margin: 0 -0.6rem;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.12s ease;
+}
+
+.bw-link-row:last-child {
+    border-bottom: 0;
+}
+
+.bw-link-row:hover {
+    background: var(--surface-subtle);
+}
+
+.bw-link-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.bw-link-name:hover {
+    color: var(--ink-strong);
+}
+
+.bw-link-desc {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    text-align: right;
 }
 
 /* Post prev/next nav & comments */
@@ -603,24 +669,6 @@ body {
     background: var(--surface-link);
 }
 
-.summer-site-footer .social-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-top: 0.65rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.78rem;
-}
-
-.summer-site-footer .social-icons a {
-    color: var(--ink-muted);
-    text-decoration: none;
-}
-
-.summer-site-footer .social-icons a:hover {
-    color: var(--ink);
-}
-
 .chart {
     max-width: 100%;
     margin: 0 auto;
@@ -647,6 +695,25 @@ body {
     .bw-post-row {
         padding: 0.55rem 0.45rem;
         margin: 0 -0.45rem;
+    }
+
+    .bw-404 {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .bw-404-title {
+        font-size: 1.6rem;
+    }
+
+    .bw-link-row {
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.65rem 0.45rem;
+        margin: 0 -0.45rem;
+    }
+
+    .bw-link-desc {
+        text-align: left;
     }
 
     .bw-post-nav {

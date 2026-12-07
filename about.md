@@ -7,13 +7,12 @@ imagefeature:
 comments: true
 ---
 
-<p align="center">
-	<a href="https://gaocegege.com/Blog"><img src="https://img.shields.io/badge/blog-100k%20pageviews-ffffff.svg?style=social" alt="Blog"></a>
-	<a href="https://github.com/gaocegege/"><img src="https://img.shields.io/github/followers/gaocegege.svg?label=Follow%20%40gaocegege&style=social" alt="GitHub"></a>
-	<a href="https://twitter.com/gaocegege"><img src="https://img.shields.io/twitter/follow/gaocegege.svg?style=social" alt="Twitter"></a>
-	<a href="https://www.linkedin.com/in/gaocegege/"><img src="https://img.shields.io/badge/-gaocegege-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/gaocegege/"></a>
-	<a href="https://www.zhihu.com/people/gaocegege"><img src="https://img.shields.io/badge/-gaocegege-blue.svg?style=flat-square&logo=Zhihu&logoColor=white" alt="Zhihu"></a>
-</p>
+<ul class="bw-chip-list">
+    <li><a class="bw-chip" href="https://github.com/gaocegege/">GitHub <span>@gaocegege</span></a></li>
+    <li><a class="bw-chip" href="https://twitter.com/gaocegege">Twitter <span>@gaocegege</span></a></li>
+    <li><a class="bw-chip" href="https://www.linkedin.com/in/gaocegege/">LinkedIn</a></li>
+    <li><a class="bw-chip" href="https://www.zhihu.com/people/gaocegege">知乎</a></li>
+</ul>
 
 出生于山东滨州，在上海生活了二十多年。在上海交通大学软件学院呆了七年，直到 19 年研究生毕业。在 [Caicloud](https://github.com/caicloud/)、字节跳动和腾讯云工作过，大部分工作都与开源有关。目前在 [TensorChord](https://github.com/tensorchord) 担任联合创始人兼 CEO，主要关注机器学习基础设施方向。
 

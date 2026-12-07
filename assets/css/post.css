@@ -139,8 +139,6 @@
     border-collapse: collapse;
     font-size: 0.9rem;
     line-height: 1.55;
-    display: block;
-    overflow-x: auto;
 }
 
 .bw-prose th,
@@ -338,6 +336,11 @@
     .bw-prose {
         font-size: 15.5px;
         line-height: 1.78;
+    }
+
+    .bw-prose table {
+        display: block;
+        overflow-x: auto;
     }
 
     .bw-prose pre,
