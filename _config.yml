@@ -47,11 +47,6 @@ timezone:    Asia/Shanghai
 future:      true
 highlighter: rouge
 markdown:    kramdown
-# Keep the initial page light while preserving the historical archive via pagination.
-paginate:    25
-paginate_path: "page:num"
-plugins:
-  - jekyll-paginate
 
 # Categories are part of historical URLs; do not normalize them without redirects.
 permalink:   /:categories/:title
