@@ -10,7 +10,7 @@
         {% assign is_active = false %}
         {% if link.external != true %}
             {% if link.url == '/' %}
-                {% if page.url == '/' or page.url == '/index.html' or page.url contains '/page' %}
+                {% if page.url == '/' or page.url == '/index.html' %}
                     {% assign is_active = true %}
                 {% endif %}
             {% else %}
