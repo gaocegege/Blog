@@ -48,21 +48,23 @@
 .bw-prose a:not([class^="bw-"]) {
     color: var(--ink);
     text-decoration: none;
-    background: var(--surface-link);
-    padding: 0.04em 0.25em;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    padding-bottom: 0.12em;
+    background-image: repeating-linear-gradient(to right, var(--link-underline) 0, var(--link-underline) 5px, transparent 5px, transparent 8px);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1.5px;
+    transition: color 0.12s ease;
 }
 
 .bw-prose a:not([class^="bw-"]):hover {
-    background-color: var(--surface-link-hover);
     color: var(--ink-strong);
-    text-decoration: none;
+    background-image: linear-gradient(var(--ink), var(--ink));
 }
 
 .bw-prose a:has(img),
 .bw-prose p[align="center"] a {
-    background: transparent;
-    padding: 0;
+    background-image: none;
+    padding-bottom: 0;
 }
 
 .bw-prose ul:not([class^="bw-"]),
