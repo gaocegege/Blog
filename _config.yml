@@ -40,9 +40,6 @@ links:
     url: /about
   - title: RSS
     url: /rss.xml
-  - title: GitHub
-    url: https://github.com/gaocegege
-    external: true
 
 timezone:    Asia/Shanghai
 future:      true
