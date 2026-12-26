@@ -210,12 +210,17 @@ body {
     color: var(--invert-ink);
 }
 
+.bw-nav-icon,
 .bw-theme-toggle {
     padding: 0 0.45rem;
+}
+
+.bw-theme-toggle {
     cursor: pointer;
     font-family: inherit;
 }
 
+.bw-nav-icon .bw-icon,
 .bw-theme-toggle .bw-icon {
     display: block;
 }

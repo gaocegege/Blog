@@ -36,9 +36,7 @@ links:
     url: /
     external: false
     icon: home
-  - title: 分类
-    url: /categories
-  - title: 关于我
+  - title: 关于
     url: /about
   - title: RSS
     url: /rss.xml
