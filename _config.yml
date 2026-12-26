@@ -36,12 +36,13 @@ links:
     url: /
     external: false
     icon: home
-  - title: 分类
-    url: /categories
   - title: 关于我
     url: /about
   - title: RSS
     url: /rss.xml
+  - title: GitHub
+    url: https://github.com/gaocegege
+    external: true
 
 timezone:    Asia/Shanghai
 future:      true
