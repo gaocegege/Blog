@@ -72,5 +72,8 @@
     }
 })();
 </script>
+{% if page.layout == 'post' or page.layout == 'page' %}
+<script defer src="{{ '/assets/js/lightbox.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
 </body>
 </html>
